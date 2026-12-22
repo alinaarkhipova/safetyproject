@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Логи нарушений</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <a href="/">← На главную</a>
+    <h2>История проверок (Логи)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>id_person</th>
+                <th>type</th>
+            </tr>
+        </thead>
+        <tbody id="logs-table-body">
+
+        </tbody>
+    </table>
+
+    <script>
+
+        fetch('/logs')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.getElementById('logs-table-body');
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${row.id}</td>
+                        <td>${row.id_person}</td>
+                        <td>${row.type}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(error => console.error('Ошибка загрузки:', error));
+    </script>
+</body>
+</html>
